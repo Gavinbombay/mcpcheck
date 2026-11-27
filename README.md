@@ -1,4 +1,43 @@
+<p align="center"><img src="docs/assets/mcpcheck-mark.svg" alt="mcpcheck mark" width="88"></p>
+
 # mcpcheck
+
+### Conformance and security for MCP.
+
+[![License: MIT](docs/badges/license.svg)](LICENSE) [![Tests: 29 passed](docs/badges/build.svg)](#quickstart) [![Security Audit: CLEAN PASS](docs/badges/audit.svg)](AUDIT.md)
+
+![mcpcheck precision optical prism waveform inspection](docs/assets/mcpcheck-hero.png)
+
+**`mcpcheck` is a single-binary Rust conformance tester and security linter for Model Context Protocol (MCP) servers over `stdio` and Streamable HTTP, with JSON and SARIF 2.1.0 output.**
+
+[For AI agents](#for-ai-agents) · [Architecture](#architecture) · [Quickstart](#quickstart) · [Security notes](docs/SECURITY.md) · [Security audit](AUDIT.md)
+
+## For AI agents
+
+Run `mcpcheck` in CI or before registering a new MCP tool server to validate protocol compliance and detect prompt-injection or oversized-schema risks:
+
+```sh
+# List all 16 rules offline as JSON
+mcpcheck --list-rules --json
+
+# Test a local stdio MCP server and emit structured JSON
+mcpcheck --stdio "./my-mcp-server" --json
+
+# Test an authenticated Streamable HTTP endpoint without leaking the token to argv
+mcpcheck --http https://example.com/mcp --bearer-env MCP_TOKEN --profile auto --sarif --output mcpcheck.sarif
+```
+
+## Architecture
+
+```mermaid
+flowchart LR
+    CLI["mcpcheck CLI"] -->|"--stdio (argv, no shell)"| Stdio["Local MCP Server"]
+    CLI -->|"--http + --bearer-env (16 MiB cap)"| Http["Streamable HTTP MCP Server"]
+    Stdio --> Suite["16 Rules (MCP-* Conformance + LINT-* Security)"]
+    Http --> Suite
+    Suite --> Redact["Credential & Echo Redactor"]
+    Redact --> Out["Terminal / JSON (v1) / SARIF 2.1.0"]
+```
 
 `mcpcheck` is a non-interactive, read-only Model Context Protocol (MCP) server conformance checker and metadata/schema security linter built in Rust.
 
