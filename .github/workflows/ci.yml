@@ -1,0 +1,66 @@
+name: mcpcheck-ci
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Build, Test & CLI Smoke (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Restore Cargo cache
+        uses: Swatinem/rust-cache@v2
+
+      - name: Format check
+        run: cargo fmt --all -- --check
+
+      - name: Clippy lint gate
+        run: cargo clippy --all-targets --locked -- -D warnings
+
+      - name: Run unit, integration, and fixture tests
+        run: cargo test --locked
+
+      - name: Verify cargo install --path .
+        run: |
+          cargo install --path . --locked --root "$RUNNER_TEMP/mcpcheck-install"
+          test -x "$RUNNER_TEMP/mcpcheck-install/bin/mcpcheck"
+
+      - name: Installed binary CLI smoke & exit-code checks
+        run: |
+          BIN="$RUNNER_TEMP/mcpcheck-install/bin/mcpcheck"
+          "$BIN" --version
+          "$BIN" --help | grep -q "Examples:"
+          "$BIN" --list-rules --json > "$RUNNER_TEMP/rules.json"
+
+          set +e
+          "$BIN" 2>"$RUNNER_TEMP/usage.err"
+          rc=$?
+          set -e
+          test "$rc" -eq 64
+
+          set +e
+          "$BIN" --http "http://127.0.0.1:1/mcp" --timeout 200 --sarif > "$RUNNER_TEMP/err.sarif"
+          rc=$?
+          set -e
+          test "$rc" -eq 3
+          test -s "$RUNNER_TEMP/err.sarif"

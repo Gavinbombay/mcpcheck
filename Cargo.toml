@@ -1,0 +1,38 @@
+[package]
+name = "mcpcheck"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+description = "Dependency-only stub used to generate Cargo.lock and a vendor tree for mcpcheck v0.1. Not the product source."
+publish = false
+
+[dependencies]
+# Official MCP client (2026-07-28 + 2025-11-25). Features match out/CRATE-AND-DEPS.md.
+rmcp = { version = "3.11.0", default-features = false, features = ["client", "transport-child-process", "transport-streamable-http-client-reqwest", "reqwest", "base64"] }
+
+# Async runtime and the shared HTTP client used by rmcp and the raw JSON-RPC probe.
+tokio = { version = "1.54", default-features = false, features = ["rt-multi-thread", "macros", "process", "io-util", "io-std", "net", "time", "sync"] }
+reqwest = { version = "0.13", default-features = false, features = ["json", "stream", "rustls"] }
+
+# CLI, serde, schema, and small utilities.
+clap = { version = "4.6", features = ["derive"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = { version = "1.0", features = ["preserve_order"] }
+jsonschema = { version = "0.62", default-features = false }
+base64 = "0.23"
+url = "2.5"
+thiserror = "2.0"
+
+[dev-dependencies]
+saphyr = "0.3"
+tempfile = "3"
+
+[[bin]]
+name = "mcpcheck"
+path = "src/main.rs"
+
+[[test]]
+name = "cli_e2e"
+path = "tests/cli_e2e.rs"
+harness = false
