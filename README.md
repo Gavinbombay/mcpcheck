@@ -8,7 +8,20 @@
 
 ![mcpcheck precision optical prism waveform inspection](docs/assets/mcpcheck-hero.png)
 
-**`mcpcheck` is a single-binary Rust conformance tester and security linter for Model Context Protocol (MCP) servers over `stdio` and Streamable HTTP, with JSON and SARIF 2.1.0 output.**
+**`mcpcheck` is a single-binary, zero-runtime-dependency Rust conformance tester and security linter for Model Context Protocol (MCP) servers (`16` rules across `stdio` and Streamable HTTP, sub-second CI execution, JSON v1 and SARIF 2.1.0 output).**
+
+### 3-Command Quickstart
+
+```sh
+# Install via Homebrew, cargo-binstall, or the release shell installer
+brew install gavinbombay/tap/mcpcheck
+# or: cargo binstall mcpcheck
+# or: curl -fsSL https://github.com/Gavinbombay/mcpcheck/releases/latest/download/mcpcheck-installer.sh | sh
+
+# Lint a local stdio MCP server or an authenticated Streamable HTTP endpoint
+mcpcheck --stdio "./my-mcp-server" --json
+mcpcheck --http https://example.com/mcp --bearer-env MCP_TOKEN --sarif --output mcpcheck.sarif
+```
 
 [For AI agents](#for-ai-agents) · [Architecture](#architecture) · [Quickstart](#quickstart) · [Security notes](docs/SECURITY.md) · [Security audit](AUDIT.md)
 

@@ -1,0 +1,23 @@
+name: Feature Request
+description: Propose a new MCP conformance rule, security lint, or output option
+title: "[feat]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: Which MCP spec requirement or security risk should mcpcheck catch?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Rule or Behavior
+      description: Describe the rule ID, severity, check logic, and expected JSON/SARIF finding.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered
