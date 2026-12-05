@@ -1,0 +1,33 @@
+name: Benchmark Receipt
+description: Share reproducible mcpcheck latency or CI scan timing receipts
+title: "[bench]: "
+labels: ["benchmarks"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: mcpcheck Version / Commit SHA
+      placeholder: "v0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: OS and Hardware
+      placeholder: "Ubuntu 24.04 x86_64 / macOS arm64"
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Exact Command Executed
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Timing and Rule Summary
+      render: text
+    validations:
+      required: true

@@ -4,8 +4,17 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.88"
 license = "MIT"
-description = "Dependency-only stub used to generate Cargo.lock and a vendor tree for mcpcheck v0.1. Not the product source."
+description = "Single-binary Rust conformance tester and security linter for Model Context Protocol (MCP) servers."
+repository = "https://github.com/Gavinbombay/mcpcheck"
 publish = false
+
+[package.metadata.binstall]
+pkg-url = "https://github.com/Gavinbombay/mcpcheck/releases/download/v{ version }/{ name }-{ target }{ archive-suffix }"
+bin-dir = "{ bin }{ binary-ext }"
+pkg-fmt = "txz"
+
+[package.metadata.binstall.overrides.x86_64-pc-windows-msvc]
+pkg-fmt = "zip"
 
 [dependencies]
 # Official MCP client (2026-07-28 + 2025-11-25). Features match out/CRATE-AND-DEPS.md.

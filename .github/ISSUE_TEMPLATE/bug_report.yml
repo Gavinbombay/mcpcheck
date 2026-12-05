@@ -1,0 +1,39 @@
+name: Bug Report
+description: Report a defect in mcpcheck conformance rules, lints, transports, or output formats
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Clear description of what happened and what you expected.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: mcpcheck Version / Commit SHA
+      placeholder: "v0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: OS, Transport, and Profile
+      placeholder: "macOS arm64, --stdio or --http, --profile modern"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction Command and Sanitized Fixture
+      description: Never include live bearer tokens or private server payloads.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Observed Output and Exit Code
+      render: text
