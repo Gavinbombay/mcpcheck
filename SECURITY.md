@@ -12,7 +12,10 @@ mcpcheck provides security fixes for the latest release on `main`.
 
 Please do not open a public GitHub issue for suspected security vulnerabilities.
 
-Report suspected security defects privately to the repository maintainer via GitHub Security Advisories or `security@thaladex.app` with:
+Report suspected security defects privately via GitHub Private Vulnerability Reporting:
+https://github.com/Gavinbombay/mcpcheck/security/advisories/new
+
+Include:
 - Vulnerability class (for example, redaction bypass, command injection, or DoS).
 - Affected rule, transport, or CLI flag.
 - Minimal sanitized reproduction steps and fixtures (never attach live tokens or private server payloads).
